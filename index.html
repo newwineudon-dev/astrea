@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020305">
-<title>Moonwatch ดูดวงจันทร์</title>
+<title>ASTRÉA ดูดวงจันทร์</title>
 <meta name="claude:search" content="หน้าเว็บดูดวงจันทร์และดวงดาวแบบเต็มจอ มีดวงจันทร์สามมิติสมจริงที่ลากบินรอบดวงโดยเงา ดวงดาว ดวงอาทิตย์ และโลกขยับตามมุมมอง ซูม และแตะดูชื่อทะเลและหลุมอุกกาบาตได้ พร้อมท้องฟ้าจำลองที่ลากมองรอบทิศ เร่งเวลา และแตะดาวเพื่อดูข้อมูล แสดงเฟสดวงจันทร์ของวันใดก็ได้ ข้างขึ้นข้างแรม ปฏิทินดวงจันทร์ และดาวเคราะห์ที่เห็นคืนนี้ แถบควบคุมวันเวลาอยู่ด้านล่าง คล้ายแอปท้องฟ้าจำลอง (planetarium) หรือ Stellarium.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-52 -52 104 104'%3E%3Ccircle r='50' fill='%23f3ecd9'/%3E%3Cpath d='M0-50A50 50 0 0 0 0 50A26 50 0 0 1 0-50Z' fill='%23020305'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +50,8 @@ svg.ti{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;str
 .brand{justify-self:start;display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-.02em}
 .brand svg{width:24px;height:24px}
 .brand span{font-weight:400;color:var(--mute)}
+.brand{letter-spacing:.12em;font-weight:600}
+.fbrand{letter-spacing:.06em}.fbrand em{letter-spacing:-.01em}
 .links{display:flex;gap:8px;justify-self:center}
 .links a{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:7px;border:1px solid rgba(198,198,198,.42);background:linear-gradient(105deg,#050505 0%,#1d1e21 48%,#3b3c40 100%);color:#f1f1f1;font-size:14px;white-space:nowrap;transition:background .35s,border-color .35s,box-shadow .35s}
 .links a::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
@@ -446,7 +448,7 @@ body.ar #ocard{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:10px;r
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <header class="top">
-<a class="brand appear appear--scale" style="--d:.08s" href="#moon" aria-label="Moonwatch หน้าแรก"><svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#f3ecd9"/><path d="M0-50A50 50 0 0 0 0 50A26 50 0 0 1 0-50Z" fill="#020305"/></svg>Moonwatch</a>
+<a class="brand appear appear--scale" style="--d:.08s" href="#moon" aria-label="ASTRÉA หน้าแรก"><svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#f3ecd9"/><path d="M0-50A50 50 0 0 0 0 50A26 50 0 0 1 0-50Z" fill="#020305"/></svg>ASTRÉA</a>
 <nav class="links" id="site-nav" aria-label="ส่วนต่าง ๆ">
 <a href="#moon" class="appear appear--scale" style="--d:.16s">ดวงจันทร์</a>
 <a href="#sky" class="appear appear--soft" style="--d:.24s">ท้องฟ้า</a>
@@ -556,7 +558,7 @@ body.ar #ocard{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:10px;r
 
 <footer class="foot">
 <div class="wrap">
-<p class="fbrand">Moonwatch<em>คู่มือดูดวงจันทร์ทุกคืน</em></p>
+<p class="fbrand">ASTRÉA<em>คู่มือดูดวงจันทร์ทุกคืน</em></p>
 <div class="fnotes">
 <p>คำนวณในเบราว์เซอร์ทั้งหมดด้วยสูตรวงโคจรแบบย่อ ตำแหน่งดวงจันทร์และดาวเคราะห์คลาดเคลื่อนราว 1–2 ลิปดา เวลาขึ้น–ตกคลาดได้ราว 1–3 นาที เวลาทั้งหมดเป็นเวลาท้องถิ่นของสถานที่ที่เลือก</p>
 <p>พื้นผิวดวงจันทร์สร้างขึ้นด้วยโปรแกรมจากตำแหน่งทะเลและหลุมอุกกาบาตจริง ไม่ใช่ภาพถ่าย ดาวที่มีชื่อ กลุ่มดาว ดาวเคราะห์ และทางช้างเผือกอยู่ในตำแหน่งจริง ส่วนดาวจาง ๆ เป็นภาพประกอบ</p>
