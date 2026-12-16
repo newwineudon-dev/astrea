@@ -318,6 +318,22 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg
 .stagewrap{padding-right:64px}
 .htitle{font-size:clamp(40px,5.4vw,64px)}
 }
+/* camera mode */
+#camv,.camdim,.camcal{display:none}
+body.cam #camv{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+body.cam .camdim{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(2,4,12,.12),rgba(2,4,12,.42))}
+body.cam #sg{display:none}
+body.cam .skyframe{background:#000}
+body.cam .camcal{display:flex;position:absolute;left:10px;right:10px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;align-items:center;justify-content:space-between;gap:6px;padding:6px;border-radius:14px;flex-wrap:nowrap;max-width:560px;margin:0 auto}
+.camcal .cl{font-size:12.5px;color:var(--mute);padding-left:4px}
+.camcal .cg{display:flex;align-items:center;gap:4px}
+.camcal .cg b{font-size:13px;font-weight:500;min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}
+.camcal button{min-height:38px}.camcal .ic{width:38px;padding:0}
+body.cam #ocard:not([hidden]){bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 72px)}
+#arcam{display:none;width:40px;padding:0;place-items:center}
+#arcam svg{width:19px;height:19px}
+body.ar #arcam{display:grid}
+@media(max-width:520px){.camcal .cl{display:none}.camcal .cg b{min-width:4.2em;font-size:12.5px}}
 /* prism light */
 @property --pa{syntax:'<angle>';inherits:false;initial-value:0deg}
 :root{--spec:rgba(255,128,160,.9),rgba(255,206,120,.85),rgba(150,255,175,.8),rgba(110,215,255,.9),rgba(150,140,255,.9),rgba(240,140,255,.85),rgba(255,128,160,.9);--mk:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)}
@@ -500,13 +516,14 @@ body.ar #ocard{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:10px;r
 </section>
 
 <section class="sec" id="sky">
-<div class="wrap"><div class="shead reveal"><div><p class="eyebrow">02 — ท้องฟ้าจำลอง</p><h2>ท้องฟ้า<em>เหนือหัวคุณ</em></h2></div><p class="sub"><span class="tm" id="skytime"></span> · <span id="skysub"></span><br>ลากเพื่อมองรอบทิศ ก้มลงมองทะลุพื้นได้ หมุนล้อเมาส์เพื่อซูม แตะดาวเพื่อดูข้อมูล บนมือถือกด “หมุนตามมือถือ” แล้วส่องขึ้นฟ้าจริงได้</p></div></div>
+<div class="wrap"><div class="shead reveal"><div><p class="eyebrow">02 — ท้องฟ้าจำลอง</p><h2>ท้องฟ้า<em>เหนือหัวคุณ</em></h2></div><p class="sub"><span class="tm" id="skytime"></span> · <span id="skysub"></span><br>ลากเพื่อมองรอบทิศ ก้มลงมองทะลุพื้นได้ หมุนล้อเมาส์เพื่อซูม แตะดาวเพื่อดูข้อมูล บนมือถือกด “ส่องผ่านกล้อง” แล้วยกขึ้นฟ้า ดาวและชื่อจะซ้อนบนภาพจากกล้องตามทิศจริง</p></div></div>
 <div class="skyframe reveal" id="skyframe">
+<video id="camv" playsinline muted autoplay aria-hidden="true"></video><div class="camdim" aria-hidden="true"></div>
 <canvas id="sg" aria-hidden="true"></canvas>
 <canvas id="sc" aria-label="ท้องฟ้าจำลอง ลากเพื่อมองรอบทิศ แตะดาวเพื่อดูข้อมูล"></canvas>
 <div class="card glass" id="ocard" hidden></div>
 <div class="sbar glass"><div class="sx">
-<button class="arbtn" id="ar" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>หมุนตามมือถือ</button><span class="sep arsep"></span>
+<button class="arbtn" id="ar" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>หมุนตามมือถือ</button><button class="arbtn" id="camb" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.6-2h5.4l1.6 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg>ส่องผ่านกล้อง</button><span class="sep arsep"></span>
 <button class="ic" id="play" aria-label="เร่งเวลา" aria-pressed="false"><svg viewBox="0 0 20 20"><path id="playi" d="M5 3l12 7-12 7z"/></svg></button>
 <select id="speed" aria-label="ความเร็วเวลา"><option value="60">1 นาที/วินาที</option><option value="600" selected>10 นาที/วินาที</option><option value="3600">1 ชม./วินาที</option></select>
 <span class="sep"></span>
@@ -520,7 +537,8 @@ body.ar #ocard{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:10px;r
 <button data-az="0">เหนือ</button><button data-az="90">ตะวันออก</button><button data-az="180">ใต้</button><button data-az="270">ตะวันตก</button>
 <button class="ic" id="szo" aria-label="ซูมออก">−</button><button class="ic" id="szi" aria-label="ซูมเข้า">+</button>
 </div></div>
-<div class="arhud glass" role="status"><div class="hd"><b id="arh">กำลังอ่านเข็มทิศ…</b><span id="ars">ยกโทรศัพท์ขึ้นแล้วหันไปทางท้องฟ้า</span></div><button id="arx">ออก</button></div>
+<div class="arhud glass" role="status"><div class="hd"><b id="arh">กำลังอ่านเข็มทิศ…</b><span id="ars">ยกโทรศัพท์ขึ้นแล้วหันไปทางท้องฟ้า</span></div><button class="ic" id="arcam" aria-pressed="false" aria-label="เปิดหรือปิดกล้อง"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.6-2h5.4l1.6 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="arx">ออก</button></div>
+<div class="camcal glass" role="group" aria-label="ปรับดาวให้ตรงกับภาพกล้อง"><span class="cl">ปรับให้ตรง</span><div class="cg"><button class="ic" data-cal="h-" aria-label="หมุนดาวไปทางซ้าย">‹</button><b id="calh">ทิศ 0°</b><button class="ic" data-cal="h+" aria-label="หมุนดาวไปทางขวา">›</button></div><div class="cg"><button class="ic" data-cal="f-" aria-label="ขยายดาวให้ชิดกันน้อยลง">−</button><b id="calf">ภาพ 100%</b><button class="ic" data-cal="f+" aria-label="ย่อดาวให้ชิดกันมากขึ้น">+</button></div><button class="ic" data-cal="0" aria-label="รีเซ็ตการปรับ" title="รีเซ็ต">↺</button></div>
 <div class="xhair" aria-hidden="true"></div>
 </div>
 </section>
@@ -1286,16 +1304,17 @@ if(SC.width!==Math.round(W*dpr)||SC.height!==Math.round(H*dpr)){SC.width=Math.ro
 skyW=W;skyH=H;const x=sx;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
 const t=moment(),lst=lstOf(t,L.lon),sL=sin(lst),cL=cos(lst),sP=sin(L.lat),cP=cos(L.lat);
 const Hm=[[-sL,cL,0],[-sP*cL,-sP*sL,cP],[cP*cL,cP*sL,sP]],v2h=e=>mv3(Hm,e);
-let f,r,u;if(ar.on&&ar.f){f=ar.f;r=nv3(X3(f,ar.u));u=X3(r,f);sv.az=norm(Math.atan2(f[0],f[1])/D2R);sv.alt=Math.asin(Math.max(-1,Math.min(1,f[2])))/D2R;arHud(ts)}
+const cam=CAM.on&&ar.on&&!!ar.f;let f,r,u;if(ar.on&&ar.f){f=ar.f;u=ar.u;if(CAM.dh){const c=Math.cos(-CAM.dh*D2R),s2=Math.sin(-CAM.dh*D2R),rz=v=>[v[0]*c+v[1]*s2,-v[0]*s2+v[1]*c,v[2]];f=rz(f);u=rz(u)}r=nv3(X3(f,u));u=X3(r,f);sv.az=norm(Math.atan2(f[0],f[1])/D2R);sv.alt=Math.asin(Math.max(-1,Math.min(1,f[2])))/D2R;arHud(ts)}
 else{f=dirV(sv.az,sv.alt);r=[cos(sv.az),-sin(sv.az),0];u=[-sin(sv.az)*sin(sv.alt),-cos(sv.az)*sin(sv.alt),cos(sv.alt)]}
-const sc=(W/2)/(2*Math.tan(sv.fov*D2R/4)),zf=Math.sqrt(Math.max(1,110/sv.fov));
-const P=h=>{const d=h[0]*f[0]+h[1]*f[1]+h[2]*f[2];if(d<-.4)return null;const k=2/(1+d);
+if(cam)sv.fov=camFov(W,H);const sc=cam?(W/2)/Math.tan(sv.fov*D2R/2):(W/2)/(2*Math.tan(sv.fov*D2R/4)),zf=Math.sqrt(Math.max(1,110/sv.fov));
+if(cam){x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=4}else x.shadowBlur=0;
+const P=h=>{const d=h[0]*f[0]+h[1]*f[1]+h[2]*f[2];if(d<(cam?.12:-.4))return null;const k=cam?1/d:2/(1+d);
 return[W/2+(h[0]*r[0]+h[1]*r[1]+h[2]*r[2])*k*sc,H/2-(h[0]*u[0]+h[1]*u[1]+h[2]*u[2])*k*sc,k]};
 const on=p=>p&&p[0]>-60&&p[0]<W+60&&p[1]>-60&&p[1]<H+60;
 const sun=altaz('sun',t),sa=sun.alt,[zc,hc]=skyCol(sa),sp=P(dirV(sun.az,sun.alt));
-const dark=sa<-12?1:sa<-6?.55:sa<0?.25:0,tw=RM?0:1,tt=ts/1000;
-const lim=(sa>=0?-1.2:sa>-6?-1.2-sa/6*2.7:sa>-12?1.5+(-sa-6)/6*2.6:Math.min(6.4,4.1+(-sa-12)/6*2.3))+(sa<-6?Math.max(0,Math.log2(110/sv.fov))*.8:0);
-if(SG){const k=Math.min(dpr,Math.sqrt(3.6e6/(W*H))),gw=Math.round(W*k),gh=Math.round(H*k);if(SGC.width!==gw||SGC.height!==gh){SGC.width=gw;SGC.height=gh}
+const dark=cam?1:sa<-12?1:sa<-6?.55:sa<0?.25:0,tw=RM?0:1,tt=ts/1000;
+const lim=cam?4.3:(sa>=0?-1.2:sa>-6?-1.2-sa/6*2.7:sa>-12?1.5+(-sa-6)/6*2.6:Math.min(6.4,4.1+(-sa-12)/6*2.3))+(sa<-6?Math.max(0,Math.log2(110/sv.fov))*.8:0);
+if(cam){}else if(SG){const k=Math.min(dpr,Math.sqrt(3.6e6/(W*H))),gw=Math.round(W*k),gh=Math.round(H*k);if(SGC.width!==gw||SGC.height!==gh){SGC.width=gw;SGC.height=gh}
 const so=pos('sun',t);
 SG({C:mm([r,u,f],Hm),res:[gw,gh],ctr:[gw/2,gh/2],sc:sc*k,proj:1,zc:zc.map(v=>v/255),hc:hc.map(v=>v/255),sunD:eqV(so.ra,so.dec),sunA:sa>0?.9:Math.max(0,.8*(1+sa/18)),
 space:0,gnd:1,zen:Hm[2],nrt:Hm[1],mwA:sv.mw?Math.min(1,Math.max(0,(-10-sa)/8))*.8:0,lim,dpr:k,tw,tm:tt,earthR:0,mG:0})}
@@ -1317,7 +1336,7 @@ for(const[arr,al]of[[sA,.42],[sB,.17]]){if(!arr.length)continue;x.strokeStyle=`r
 if(sv.names&&pts.length>=4){const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;x.fillStyle=`rgba(143,192,255,${.85*dark*(sB.length>sA.length?.45:1)})`;x.fillText(c.n,cx,cy+18)}}}
 x.textAlign='left';
 STARS.forEach((s,i)=>{const p=SP[s[0]];if(!on(p))return;const m=s[4];if(m>lim+.3)return;const below=SB[s[0]],rad=Math.max(.8,(3.9-.72*m))*zf;
-if(!SG){const col=SCOL[s[0]]||'#ffffff';x.fillStyle=col;x.globalAlpha=Math.min(1,1.25-m*.15)*Math.max(dark,.6)*(below?.4:1);x.beginPath();x.arc(p[0],p[1],rad,0,7);x.fill();x.globalAlpha=1}
+if(!SG||cam){const col=SCOL[s[0]]||'#ffffff';x.fillStyle=col;x.globalAlpha=Math.min(1,1.25-m*.15)*Math.max(dark,.6)*(below?.4:1);x.beginPath();x.arc(p[0],p[1],rad,0,7);x.fill();x.globalAlpha=1}
 hits.push({x:p[0],y:p[1],r:Math.max(10,rad+6),o:{k:'star',id:s[0]}});
 if(sv.names&&s[1]){x.fillStyle=`rgba(225,231,243,${below?.4:.9})`;x.font='13px "IBM Plex Sans Thai",sans-serif';x.fillText(s[1],p[0]+Math.max(5,rad)+5,p[1]+4)}});
 PL.forEach(([k,n,col,mag])=>{const h=altaz(k,t),p=P(dirV(h.az,h.alt));if(!on(p))return;x.globalAlpha=h.alt<0?.45:1;
@@ -1335,7 +1354,7 @@ if(sp&&on(sp)){const rad=Math.max(12,.53*D2R*sc*sp[2]*3)*zf;x.globalAlpha=sa>-1?
 if(sa>-1){const gg=x.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],rad*5);gg.addColorStop(0,'rgba(255,240,200,.9)');gg.addColorStop(.25,'rgba(255,220,150,.35)');gg.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=gg;x.beginPath();x.arc(sp[0],sp[1],rad*5,0,7);x.fill()}
 x.fillStyle='#fff6dc';x.beginPath();x.arc(sp[0],sp[1],rad,0,7);x.fill();x.globalAlpha=1;hits.push({x:sp[0],y:sp[1],r:rad+8,o:{k:'sun',id:'sun'},al:sa})}
 // translucent ground: horizon line + hills
-if(!SG){const p1=P(dirV(sv.az,0)),p2=P(dirV(sv.az+90,0));
+if(!SG&&!cam){const p1=P(dirV(sv.az,0)),p2=P(dirV(sv.az+90,0));
 if(p1&&p2&&Math.abs(p2[1]-p1[1])>1e-3){const dx=p2[0]-p1[0],yc=(dx*dx+p2[1]*p2[1]-p1[1]*p1[1])/(2*(p2[1]-p1[1])),rr=Math.abs(yc-p1[1]);
 x.fillStyle='rgba(10,14,24,.62)';x.beginPath();x.rect(-10,-10,W+20,H+20);x.moveTo(p1[0]+rr,yc);x.arc(p1[0],yc,rr,0,Math.PI*2);x.fill('evenodd')}}
 const runs=[];let cur=null;
@@ -1343,10 +1362,10 @@ for(let a=-180;a<=180;a+=2){const az=norm(sv.az+a),A=P(dirV(az,HILL[Math.round(a
 if(A&&B&&A[2]<8){if(!cur){cur=[];runs.push(cur)}cur.push([A,B])}else cur=null}
 for(const run of runs){if(run.length<2)continue;
 x.beginPath();run.forEach(([A],i)=>i?x.lineTo(A[0],A[1]):x.moveTo(A[0],A[1]));for(let i=run.length-1;i>=0;i--)x.lineTo(run[i][1][0],run[i][1][1]);x.closePath();
-x.fillStyle='rgba(20,17,12,.5)';x.fill();
-x.beginPath();run.forEach(([A],i)=>i?x.lineTo(A[0],A[1]):x.moveTo(A[0],A[1]));x.strokeStyle='rgba(215,198,165,.3)';x.lineWidth=1;x.stroke();
+if(!cam){x.fillStyle='rgba(20,17,12,.5)';x.fill();
+x.beginPath();run.forEach(([A],i)=>i?x.lineTo(A[0],A[1]):x.moveTo(A[0],A[1]));x.strokeStyle='rgba(215,198,165,.3)';x.lineWidth=1;x.stroke()}
 x.beginPath();run.forEach(([,B],i)=>i?x.lineTo(B[0],B[1]):x.moveTo(B[0],B[1]));x.strokeStyle=`rgba(190,208,245,${sa<-6?.42:.6})`;x.lineWidth=1.3;x.stroke()}
-if(sv.alt-sv.fov*.35<-12){const gp=P(dirV(sv.az,Math.max(-80,Math.min(-12,sv.alt))));if(on(gp)){x.textAlign='center';x.font='500 13px "IBM Plex Sans Thai",sans-serif';x.fillStyle='rgba(222,206,176,.5)';x.fillText('พื้นดิน',gp[0],gp[1]);x.font='12px "IBM Plex Sans Thai",sans-serif';x.fillStyle='rgba(222,206,176,.32)';x.fillText('ดาวใต้ขอบฟ้ายังมองทะลุได้',gp[0],gp[1]+17)}}
+if(!cam&&sv.alt-sv.fov*.35<-12){const gp=P(dirV(sv.az,Math.max(-80,Math.min(-12,sv.alt))));if(on(gp)){x.textAlign='center';x.font='500 13px "IBM Plex Sans Thai",sans-serif';x.fillStyle='rgba(222,206,176,.5)';x.fillText('พื้นดิน',gp[0],gp[1]);x.font='12px "IBM Plex Sans Thai",sans-serif';x.fillStyle='rgba(222,206,176,.32)';x.fillText('ดาวใต้ขอบฟ้ายังมองทะลุได้',gp[0],gp[1]+17)}}
 x.textAlign='center';[[0,'เหนือ'],[45,'ตอ.เฉียงเหนือ'],[90,'ตะวันออก'],[135,'ตอ.เฉียงใต้'],[180,'ใต้'],[225,'ตต.เฉียงใต้'],[270,'ตะวันตก'],[315,'ตต.เฉียงเหนือ']].forEach(([az,n])=>{
 const p=P(dirV(az,-2.5));if(!on(p))return;const big=az%90===0;x.font=big?'500 16px "IBM Plex Sans Thai",sans-serif':'13px "IBM Plex Sans Thai",sans-serif';x.fillStyle=big?(az===0?'#e9d6ad':'#eef1f8'):'#8f9ab3';x.fillText(n,p[0],p[1]+18)});
 x.textAlign='left';
@@ -1586,10 +1605,35 @@ day=sod(Date.now());mins=nowMins();full(0,0);
 ar.live=setInterval(()=>{if(sv.play)return;const n=Date.now();if(sod(n)!==day){day=sod(n);mins=nowMins();full(0,0)}else{mins=nowMins();$('#tm').value=Math.round(mins);slide()}},1000);
 document.body.classList.add('ar');$('#ar').setAttribute('aria-pressed','true');$('#arh').textContent='กำลังอ่านเข็มทิศ…';$('#ars').textContent='ยกโทรศัพท์ขึ้นแล้วหันไปทางท้องฟ้า';
 setTimeout(()=>{if(ar.on&&!ar.got){arOff();toast('อ่านค่าเซ็นเซอร์ทิศทางไม่ได้ เบราว์เซอร์หรือหน้านี้อาจไม่อนุญาต ลองเปิดหน้าเว็บนี้ในเบราว์เซอร์มือถือโดยตรง')}},3000);kick()}
-function arOff(){if(!ar.on)return;ar.on=false;removeEventListener(ar.ev,onOri,true);clearInterval(ar.live);document.body.classList.remove('ar');$('#ar').setAttribute('aria-pressed','false');
+function arOff(){if(!ar.on)return;if(typeof camOff==='function')camOff();ar.on=false;removeEventListener(ar.ev,onOri,true);clearInterval(ar.live);document.body.classList.remove('ar');$('#ar').setAttribute('aria-pressed','false');
 sv.alt=Math.max(-70,Math.min(88,sv.alt));sv.fov=ar.fov0||sv.fov;kick()}
 $('#ar').onclick=()=>ar.on?arOff():arOn();$('#arx').onclick=arOff;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ar.on)arOff()});
+
+
+/* ---------- camera as the eyepiece ---------- */
+const CAM={on:false,st:null,dh:0,fs:1,L:67};
+try{const c=JSON.parse(localStorage.getItem('astrea-cam')||'{}');CAM.dh=+c.dh||0;CAM.fs=+c.fs||1}catch(e){}
+function camFov(W,H){const v=$('#camv');let vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh){vw=W>H?4:3;vh=W>H?3:4}
+const Lr=Math.tan(CAM.L*CAM.fs*D2R/2),lg=Math.max(vw,vh),th=vw>=vh?Lr:Lr*vw/vh,s2=Math.max(W/vw,H/vh);
+return 2*Math.atan(th*W/(vw*s2))/D2R}
+function camCal(){$('#calh').textContent=`ทิศ ${CAM.dh>0?'+':''}${CAM.dh}°`;$('#calf').textContent=`ภาพ ${Math.round(100/CAM.fs)}%`;
+try{localStorage.setItem('astrea-cam',JSON.stringify({dh:CAM.dh,fs:CAM.fs}))}catch(e){}kick()}
+async function camOn(){if(CAM.on)return;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('เบราว์เซอร์นี้เปิดกล้องไม่ได้ หรือหน้าเว็บไม่ได้เปิดผ่าน https');return}
+if(!ar.on){await arOn();if(!ar.on)return}
+let st;try{st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})}
+catch(e){toast(e&&e.name==='NotAllowedError'?'ต้องกดอนุญาตให้ใช้กล้องก่อน ถ้าเคยกดปฏิเสธ ให้เปิดสิทธิ์กล้องในการตั้งค่าเบราว์เซอร์':'เปิดกล้องไม่ได้ ลองเปิดหน้าเว็บนี้ในเบราว์เซอร์มือถือโดยตรง');return}
+if(!ar.on){st.getTracks().forEach(t=>t.stop());return}
+CAM.st=st;CAM.on=true;const v=$('#camv');v.srcObject=st;try{await v.play()}catch(e){}
+document.body.classList.add('cam');$('#camb').setAttribute('aria-pressed','true');$('#arcam').setAttribute('aria-pressed','true');camCal()}
+function camOff(){if(!CAM.on)return;CAM.on=false;if(CAM.st)CAM.st.getTracks().forEach(t=>t.stop());CAM.st=null;$('#camv').srcObject=null;
+document.body.classList.remove('cam');$('#camb').setAttribute('aria-pressed','false');$('#arcam').setAttribute('aria-pressed','false');if(ar.on)sv.fov=Math.min(ar.fov0||75,75);kick()}
+$('#camb').onclick=()=>CAM.on?(camOff(),arOff()):camOn();
+$('#arcam').onclick=()=>CAM.on?camOff():camOn();
+document.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{const k=b.dataset.cal;
+if(k==='h-')CAM.dh=n180(CAM.dh-1);else if(k==='h+')CAM.dh=n180(CAM.dh+1);else if(k==='f-')CAM.fs=Math.max(.6,+(CAM.fs-.03).toFixed(2));else if(k==='f+')CAM.fs=Math.min(1.6,+(CAM.fs+.03).toFixed(2));else{CAM.dh=0;CAM.fs=1}camCal()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CAM.on){camOff()}});
 
 /* ---------- boot ---------- */
 new ResizeObserver(()=>reqHero()).observe(heroEl);
